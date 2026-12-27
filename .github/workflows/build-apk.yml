@@ -1,0 +1,58 @@
+name: Build APK (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "选择构建版本"
+        required: true
+        default: Legacy
+        type: choice
+        options:
+          - Legacy
+          - Modern
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android components
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36" "build-tools;34.0.0" "ndk;27.3.13750724" "cmake;3.22.1"
+
+      - name: Configure local properties
+        run: |
+          cat > local.properties <<'EOF'
+          POSTHOG_API_KEY=dummy
+          POSTHOG_HOST=https://us.i.posthog.com
+          STEAMGRIDDB_API_KEY=dummy
+          CLOUD_PROJECT_NUMBER=0
+          EOF
+
+      - name: Build APK
+        run: ./gradlew --no-daemon :app:assemble${{ inputs.variant }}Debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameNative-${{ inputs.variant }}-Debug-APK
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 7
