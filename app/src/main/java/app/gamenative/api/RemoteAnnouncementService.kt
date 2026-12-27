@@ -24,7 +24,7 @@ data class RemoteAnnouncement(
  */
 object RemoteAnnouncementService {
     private const val CONFIG_URL =
-        "https://raw.githubusercontent.com/KINGDOOOM8888/GameNative/laoda-remote-popup/remote-announcement.json"
+        "https://raw.githubusercontent.com/KINGDOOOM8888/GameNative/master/remote-announcement.json"
     private const val MAX_CONFIG_CHARS = 32 * 1024
 
     suspend fun fetch(): RemoteAnnouncement? = withContext(Dispatchers.IO) {
