@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "id": "welcome-001",
+  "title": "公告标题",
+  "content": "在这里填写公告内容。\n支持换行。",
+  "buttonText": "查看详情",
+  "buttonUrl": "",
+  "dismissText": "关闭",
+  "showOnce": true
+}
