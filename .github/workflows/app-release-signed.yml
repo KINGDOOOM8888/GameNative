@@ -90,10 +90,30 @@ jobs:
         yes | "$SDKMANAGER" --install "build-tools;34.0.0"
 
     - name: Build with Gradle
+      env:
+        POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+        POSTHOG_HOST: ${{ secrets.POSTHOG_HOST || 'https://us.i.posthog.com' }}
+        STEAMGRIDDB_API_KEY: ${{ secrets.STEAMGRIDDB_API_KEY }}
+        CLOUD_PROJECT_NUMBER: ${{ secrets.CLOUD_PROJECT_NUMBER }}
       run: |
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:bundleLegacyRelease
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:bundleModernRelease
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:bundleLegacyXrRelease
+        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+          -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
+          -PPOSTHOG_HOST="$POSTHOG_HOST" \
+          -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
+          -PCLOUD_PROJECT_NUMBER="$CLOUD_PROJECT_NUMBER" \
+          :app:bundleLegacyRelease
+        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+          -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
+          -PPOSTHOG_HOST="$POSTHOG_HOST" \
+          -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
+          -PCLOUD_PROJECT_NUMBER="$CLOUD_PROJECT_NUMBER" \
+          :app:bundleModernRelease
+        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+          -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
+          -PPOSTHOG_HOST="$POSTHOG_HOST" \
+          -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
+          -PCLOUD_PROJECT_NUMBER="$CLOUD_PROJECT_NUMBER" \
+          :app:bundleLegacyXrRelease
         free -m
 
     - name: Stage bundles
