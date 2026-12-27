@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "id": "welcome-001",
+  "title": "牢大游戏库公告",
+  "content": "欢迎使用 GameNative。这里将显示最新公告与重要通知。",
+  "buttonText": "查看详情",
+  "buttonUrl": "",
+  "dismissText": "关闭",
+  "showOnce": true
+}
