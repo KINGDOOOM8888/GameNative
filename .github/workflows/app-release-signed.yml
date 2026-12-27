@@ -89,6 +89,12 @@ jobs:
         fi
         yes | "$SDKMANAGER" --install "build-tools;34.0.0"
 
+    - name: Clean stale Gradle outputs
+      run: |
+        ./gradlew --stop
+        ./gradlew clean --no-build-cache
+        rm -rf app/build/generated/source/buildConfig
+
     - name: Build with Gradle
       env:
         POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
@@ -96,19 +102,19 @@ jobs:
         STEAMGRIDDB_API_KEY: ${{ secrets.STEAMGRIDDB_API_KEY }}
         CLOUD_PROJECT_NUMBER: ${{ secrets.CLOUD_PROJECT_NUMBER }}
       run: |
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+        ./gradlew --no-build-cache --rerun-tasks -Pkotlin.daemon.jvmargs=-Xmx4g \
           -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
           -PPOSTHOG_HOST="$POSTHOG_HOST" \
           -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
           -PCLOUD_PROJECT_NUMBER="$CLOUD_PROJECT_NUMBER" \
           :app:bundleLegacyRelease
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+        ./gradlew --no-build-cache -Pkotlin.daemon.jvmargs=-Xmx4g \
           -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
           -PPOSTHOG_HOST="$POSTHOG_HOST" \
           -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
           -PCLOUD_PROJECT_NUMBER="$CLOUD_PROJECT_NUMBER" \
           :app:bundleModernRelease
-        ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g \
+        ./gradlew --no-build-cache -Pkotlin.daemon.jvmargs=-Xmx4g \
           -PPOSTHOG_API_KEY="$POSTHOG_API_KEY" \
           -PPOSTHOG_HOST="$POSTHOG_HOST" \
           -PSTEAMGRIDDB_API_KEY="$STEAMGRIDDB_API_KEY" \
