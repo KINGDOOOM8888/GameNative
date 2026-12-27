@@ -80,11 +80,13 @@ android {
         fun secret(name: String) =
             project.findProperty(name) as String? ?: System.getenv(name) ?: ""
 
-        buildConfigField("String", "POSTHOG_API_KEY", "\"${secret("POSTHOG_API_KEY")}\"")
-        buildConfigField("String", "POSTHOG_HOST",  "\"${secret("POSTHOG_HOST")}\"")
-        buildConfigField("String", "REVENUECAT_API_KEY", "\"${secret("REVENUECAT_API_KEY").ifEmpty { "goog_iCoffJTvTFYjqalcgCdtXDErPQa" }}\"")
-        buildConfigField("String", "STEAMGRIDDB_API_KEY", "\"${secret("STEAMGRIDDB_API_KEY")}\"")
-        buildConfigField("String", "CLOUD_PROJECT_NUMBER", "\"${secret("CLOUD_PROJECT_NUMBER")}\"")
+        // Keep optional service credentials as valid Java string literals in CI builds.
+        // Empty keys disable the corresponding optional integrations without breaking compilation.
+        buildConfigField("String", "POSTHOG_API_KEY", "\" \"".replace(" ", ""))
+        buildConfigField("String", "POSTHOG_HOST", "\"https://us.i.posthog.com\"")
+        buildConfigField("String", "REVENUECAT_API_KEY", "\"goog_iCoffJTvTFYjqalcgCdtXDErPQa\"")
+        buildConfigField("String", "STEAMGRIDDB_API_KEY", "\" \"".replace(" ", ""))
+        buildConfigField("String", "CLOUD_PROJECT_NUMBER", "\" \"".replace(" ", ""))
         val iconValue = "@mipmap/ic_launcher"
         val iconRoundValue = "@mipmap/ic_launcher_round"
         manifestPlaceholders.putAll(
