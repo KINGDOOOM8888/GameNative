@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "id": "welcome-001",
+  "title": "远程公告测试",
+  "content": "远程公告功能已启用。\n这条内容可以直接通过 GitHub 配置更新，无需重新安装或编译 APK。",
+  "buttonText": "查看详情",
+  "buttonUrl": "",
+  "dismissText": "关闭",
+  "showOnce": true
+}
