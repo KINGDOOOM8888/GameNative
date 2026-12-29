@@ -51,6 +51,7 @@ import app.gamenative.service.gog.GOGService
 import app.gamenative.service.epic.EpicService
 import app.gamenative.ui.PluviaMain
 import app.gamenative.ui.component.dialog.RemoteAnnouncementHost
+import app.gamenative.api.RemoteAnnouncementService
 import androidx.compose.material3.MaterialTheme
 import app.gamenative.ui.trackAiDebug
 import app.gamenative.ui.trackMembershipPrompt
@@ -76,6 +77,7 @@ import com.winlator.inputcontrols.ControllerManager
 import com.winlator.inputcontrols.ExternalController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -245,6 +247,9 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
 
+        // Start fetching the remote announcement immediately, while the rest of Activity startup runs.
+        val remoteAnnouncementFetch = lifecycleScope.async { RemoteAnnouncementService.fetch() }
+
         app.gamenative.launch.installLaunchReadiness(applicationContext, lifecycleScope)
 
         if (isHeadset(this)) {
@@ -355,7 +360,7 @@ class MainActivity : ComponentActivity() {
                 // Keep remote announcements mounted at the Activity root so they load on app launch,
                 // independent of which launcher tab or screen is currently selected.
                 MaterialTheme {
-                    RemoteAnnouncementHost()
+                    RemoteAnnouncementHost(remoteAnnouncementFetch)
                 }
                 PluviaMain()
             }
