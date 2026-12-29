@@ -6,5 +6,5 @@
   "buttonText": "查看详情",
   "buttonUrl": "",
   "dismissText": "关闭",
-  "showOnce": true
+  "showOnce": false
 }
