@@ -10,17 +10,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import app.gamenative.api.RemoteAnnouncementService
+import kotlinx.coroutines.Deferred
 
 /** Loads the remotely managed notice and displays it with the launcher's themed dialog. */
 @Composable
-fun RemoteAnnouncementHost() {
+fun RemoteAnnouncementHost(fetchTask: Deferred<app.gamenative.api.RemoteAnnouncement?>) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     var announcement by remember { mutableStateOf<app.gamenative.api.RemoteAnnouncement?>(null) }
     var visible by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        val remote = RemoteAnnouncementService.fetch() ?: return@LaunchedEffect
+        val remote = fetchTask.await() ?: return@LaunchedEffect
         val preferences = context.getSharedPreferences("remote_announcement", Context.MODE_PRIVATE)
         val lastShownId = preferences.getString("last_shown_id", null)
         if (remote.showOnce && lastShownId == remote.id) return@LaunchedEffect
