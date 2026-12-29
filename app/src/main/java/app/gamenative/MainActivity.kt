@@ -50,6 +50,8 @@ import app.gamenative.service.SteamService
 import app.gamenative.service.gog.GOGService
 import app.gamenative.service.epic.EpicService
 import app.gamenative.ui.PluviaMain
+import app.gamenative.ui.component.dialog.RemoteAnnouncementHost
+import androidx.compose.material3.MaterialTheme
 import app.gamenative.ui.trackAiDebug
 import app.gamenative.ui.trackMembershipPrompt
 import app.gamenative.ui.enums.Orientation
@@ -350,6 +352,11 @@ class MainActivity : ComponentActivity() {
                 LocalCoilImageLoader provides imageLoader,
                 LocalSnackbarHostController provides snackbarController,
             ) {
+                // Keep remote announcements mounted at the Activity root so they load on app launch,
+                // independent of which launcher tab or screen is currently selected.
+                MaterialTheme {
+                    RemoteAnnouncementHost()
+                }
                 PluviaMain()
             }
         }
