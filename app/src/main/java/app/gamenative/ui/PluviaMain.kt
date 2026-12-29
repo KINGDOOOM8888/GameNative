@@ -115,7 +115,6 @@ import app.gamenative.ui.component.dialog.debugReportUsesApp
 import app.gamenative.ui.component.dialog.GameFeedbackDialog
 import app.gamenative.ui.component.dialog.LoadingDialog
 import app.gamenative.ui.component.dialog.MessageDialog
-import app.gamenative.ui.component.dialog.RemoteAnnouncementHost
 import app.gamenative.ui.component.dialog.state.DebugReportDialogState
 import app.gamenative.ui.component.dialog.state.GameFeedbackDialogState
 import app.gamenative.ui.component.dialog.state.MessageDialogState
@@ -1699,8 +1698,6 @@ fun PluviaMain(
                 message = msgDialogState.message,
                 defaultFocus = msgDialogState.type.defaultFocus,
             )
-
-            RemoteAnnouncementHost()
 
             SteamAgreementGate.Prompt()
             BaseGameGate.Prompt()
