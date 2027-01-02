@@ -11,8 +11,8 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.secrets.gradle)
 
-    // Provide safe Java-expression defaults in CI when optional secrets are absent.
-    secrets {
+    // Configure the Google Secrets Gradle plugin using its explicit extension type.
+    configure<com.google.android.libraries.mapsplatform.secrets_gradle_plugin.SecretsPluginExtension> {
         defaultPropertiesFileName = "secrets.defaults.properties"
     }
     alias(libs.plugins.room)
