@@ -10,6 +10,11 @@ plugins {
     alias(libs.plugins.kotlinter)
     alias(libs.plugins.ksp)
     alias(libs.plugins.secrets.gradle)
+
+    // Provide safe Java-expression defaults in CI when optional secrets are absent.
+    secrets {
+        defaultPropertiesFileName = "secrets.defaults.properties"
+    }
     alias(libs.plugins.room)
 }
 
