@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "id": "welcome-002",
+  "title": "版本更新",
+  "content": "更新到 v1.4.3",
+  "buttonText": "点击更新",
+  "buttonUrl": "https://pan.quark.cn/s/6ebd282095d3",
+  "dismissText": "取消更新",
+  "showOnce": false
+}
