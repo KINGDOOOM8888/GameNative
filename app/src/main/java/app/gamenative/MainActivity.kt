@@ -20,6 +20,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +51,7 @@ import app.gamenative.service.SteamService
 import app.gamenative.service.gog.GOGService
 import app.gamenative.service.epic.EpicService
 import app.gamenative.ui.PluviaMain
+import app.gamenative.ui.component.dialog.RemoteAnnouncementHost
 import app.gamenative.ui.trackAiDebug
 import app.gamenative.ui.trackMembershipPrompt
 import app.gamenative.ui.enums.Orientation
@@ -350,6 +352,9 @@ class MainActivity : ComponentActivity() {
                 LocalCoilImageLoader provides imageLoader,
                 LocalSnackbarHostController provides snackbarController,
             ) {
+                MaterialTheme {
+                    RemoteAnnouncementHost()
+                }
                 PluviaMain()
             }
         }
