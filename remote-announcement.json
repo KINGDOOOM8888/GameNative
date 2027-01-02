@@ -1,10 +1,10 @@
 {
-  "enabled": false,
-  "id": "welcome-001",
-  "title": "公告标题",
-  "content": "在这里填写公告内容。\n支持换行。",
-  "buttonText": "查看详情",
-  "buttonUrl": "",
-  "dismissText": "关闭",
-  "showOnce": true
+  "enabled": true,
+  "id": "welcome-002",
+  "title": "版本更新",
+  "content": "更新到 v1.4.3",
+  "buttonText": "点击更新",
+  "buttonUrl": "https://pan.quark.cn/s/6ebd282095d3",
+  "dismissText": "取消更新",
+  "showOnce": false
 }
