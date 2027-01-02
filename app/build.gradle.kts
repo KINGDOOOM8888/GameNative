@@ -11,11 +11,12 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.secrets.gradle)
 
-    // Configure the Google Secrets Gradle plugin using its explicit extension type.
-    configure<com.google.android.libraries.mapsplatform.secrets_gradle_plugin.SecretsPluginExtension> {
-        defaultPropertiesFileName = "secrets.defaults.properties"
-    }
     alias(libs.plugins.room)
+}
+
+// Configure the Google Secrets Gradle plugin after plugin application.
+extensions.configure<com.google.android.libraries.mapsplatform.secrets_gradle_plugin.SecretsPluginExtension> {
+    defaultPropertiesFileName = "secrets.defaults.properties"
 }
 
 val keystorePropertiesFile = rootProject.file("app/keystores/keystore.properties")
